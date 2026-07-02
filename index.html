@@ -1,0 +1,231 @@
+<!-- Inspirado en: https://www.pixar.com -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Proceso de Animación Pixar & Machine Learning</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(180deg, #87CEEB 0%, #B0E0FF 40%, #E8F4FD 100%);
+  color: #1a1a2e;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+header {
+  text-align: center;
+  padding: 40px 20px 20px;
+}
+header img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+h1 {
+  font-size: 2.2rem;
+  color: #1a1a2e;
+  margin-top: 20px;
+  letter-spacing: -0.5px;
+}
+.student {
+  font-size: 1rem;
+  color: #e94560;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.student::before { content: "✦ "; }
+.student::after { content: " ✦"; }
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+section {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(4px);
+  border-radius: 16px;
+  padding: 32px;
+  margin: 30px auto;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border: 1px solid rgba(255,215,0,0.3);
+}
+h2 {
+  font-size: 1.6rem;
+  color: #0f3460;
+  margin-bottom: 18px;
+  border-left: 5px solid #e94560;
+  padding-left: 14px;
+}
+h2 .accent { color: #e94560; }
+h3 {
+  font-size: 1.15rem;
+  color: #e94560;
+  margin: 20px 0 8px;
+}
+p { margin-bottom: 14px; font-size: 1.02rem; }
+ul { margin: 10px 0 16px 24px; }
+li { margin-bottom: 8px; }
+li strong { color: #0f3460; }
+.stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.stage-card {
+  background: linear-gradient(145deg, #fff, #f0f8ff);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+  border: 1px solid #e94560;
+  box-shadow: 0 3px 10px rgba(233,69,96,0.1);
+  transition: transform 0.2s;
+}
+.stage-card:hover { transform: translateY(-4px); }
+.stage-card .num {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 50%;
+  background: #e94560;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+.stage-card h4 { color: #0f3460; font-size: 1rem; margin-bottom: 6px; }
+.stage-card p { font-size: 0.88rem; color: #444; margin: 0; }
+.ml-list { list-style: none; margin-left: 0; }
+.ml-list li {
+  padding: 12px 16px;
+  background: #f0f8ff;
+  border-radius: 10px;
+  border-left: 4px solid #ffd700;
+  margin-bottom: 10px;
+}
+.ml-list li strong { color: #e94560; }
+.multimedia {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.multimedia video, .multimedia audio {
+  width: 100%;
+  border-radius: 12px;
+  background: #000;
+}
+.multimedia video { max-height: 450px; }
+.multimedia audio { height: 50px; }
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 0.9rem;
+  color: #555;
+}
+footer a { color: #e94560; text-decoration: none; }
+@media (max-width: 600px) {
+  h1 { font-size: 1.5rem; }
+  section { padding: 20px; }
+  .stages { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <img src="header.png" alt="El Proceso de animación de Toy Story" width="600" height="400">
+    <h1>El Proceso de Animación Pixar</h1>
+    <p class="student">Franco Sebastián Olaya Gonzaga</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section>
+    <h2>Las <span class="accent">4 Etapas</span> de la Animación en Pixar</h2>
+    <p>
+      Desde <strong>Toy Story (1995)</strong>, la primera película animada completamente por computadora,
+      Pixar estableció un flujo de trabajo que sigue siendo la columna vertebral de la animación digital.
+      Estas son las etapas clave que todo animador recorre para dar vida a un personaje:
+    </p>
+    <div class="stages">
+      <div class="stage-card">
+        <div class="num">1</div>
+        <h4>Layout</h4>
+        <p>Se bloquea la acción y posición de cámara. Se define la composición de la escena.</p>
+      </div>
+      <div class="stage-card">
+        <div class="num">2</div>
+        <h4>Gestos Corporales</h4>
+        <p>El animador esboza los movimientos gruesos del personaje para establecer la intención.</p>
+      </div>
+      <div class="stage-card">
+        <div class="num">3</div>
+        <h4>Refinamiento</h4>
+        <p>Se pule la actuación: expresiones faciales, timing y detalles finos del movimiento.</p>
+      </div>
+      <div class="stage-card">
+        <div class="num">4</div>
+        <h4>Toma Final</h4>
+        <p>Después de semanas de iteración, la escena se renderiza con iluminación y texturas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Machine Learning <span class="accent">en la Animación Moderna</span></h2>
+    <p>
+      Así como Pixar revolucionó la animación por computadora en los 90, hoy el <strong>Machine Learning</strong>
+      está transformando la industria. Los fundamentos de IA se aplican para optimizar procesos que antes
+      requerían horas de trabajo manual:
+    </p>
+    <ul class="ml-list">
+      <li>
+        <strong>Renderizado inteligente</strong> — Algoritmos de denoising basados en redes neuronales
+        reducen drásticamente los tiempos de renderizado, prediciendo píxeles limpios a partir de muestras ruidosas.
+      </li>
+      <li>
+        <strong>Interpolación de fotogramas</strong> — Modelos de deep learning generan fotogramas intermedios
+        entre dos poses clave, logrando animaciones más fluidas con menos trabajo manual.
+      </li>
+      <li>
+        <strong>Optimización de gráficos</strong> — Técnicas de aprendizaje por refuerzo ajustan
+        automáticamente parámetros de iluminación, sombras y nivel de detalle para maximizar calidad
+        y rendimiento en tiempo real.
+      </li>
+      <li>
+        <strong>Captura de movimiento aumentada</strong> — Redes neuronales predicen y corrigen
+        trayectorias de articulaciones, suavizando curvas de animación y eliminando ruido en
+        datos de mocap.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Multimedia</h2>
+    <div class="multimedia">
+      <video controls>
+        <source src="videopixar.mp4" type="video/mp4">
+        Tu navegador no soporta el elemento de video.
+      </video>
+      <audio controls>
+        <source src="audio.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+      </audio>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Trabajo académico — Fundamentos de Machine Learning</p>
+  <p>Contenido inspirado en <a href="https://www.pixar.com" target="_blank">Pixar Animation Studios</a></p>
+</footer>
+
+</body>
+</html>
